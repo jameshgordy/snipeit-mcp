@@ -302,7 +302,9 @@ class GroupData(BaseModel):
 class FieldData(BaseModel):
     """Model for custom field data used in create/update operations."""
     name: str | None = Field(None, description="Field name")
-    element: Literal["text", "textarea", "listbox", "checkbox", "radio"] | None = Field(
+    element: Literal[
+        "text", "textarea", "markdown-textarea", "listbox", "checkbox", "radio", "date_picker", "datetime_picker"
+    ] | None = Field(
         None, description="Field element type"
     )
     field_values: str | None = Field(None, description="Possible values for listbox/radio (newline separated)")
@@ -317,7 +319,7 @@ class FieldData(BaseModel):
     auto_add_to_fieldsets: bool | None = Field(None, description="Automatically add field to new fieldsets")
     is_unique: bool | None = Field(None, description="Require values to be unique across assets")
     help_text: str | None = Field(None, description="Help text displayed with field")
-    format: Literal["ANY", "ALPHA", "ALPHA-DASH", "NUMERIC", "ALPHA-NUMERIC", "EMAIL", "DATE", "URL", "IP", "IPV4", "IPV6", "MAC", "BOOLEAN", "REGEX"] | None = Field(
+    format: Literal["ANY", "ALPHA", "ALPHA-DASH", "NUMERIC", "ALPHA-NUMERIC", "EMAIL", "DATE", "DATETIME", "URL", "IP", "IPV4", "IPV6", "MAC", "BOOLEAN", "PHONE", "FAX", "REGEX"] | None = Field(
         None, description="Validation format for the field"
     )
     custom_format: str | None = Field(None, description="Custom regex pattern when format is REGEX")

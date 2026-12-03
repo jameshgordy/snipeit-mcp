@@ -10,6 +10,18 @@ class TestManageFields:
         result = get_tool_fn(manage_fields)(action="create", field_data=FieldData(name="MAC", element="text"))
         assert result["success"] is True
 
+    def test_create_datetime_picker(self, mock_direct_api):
+        from snipeit_mcp import manage_fields, FieldData
+        mock_direct_api.create.return_value = {"id": 2}
+        result = get_tool_fn(manage_fields)(
+            action="create",
+            field_data=FieldData(name="Last Serviced", element="datetime_picker", format="DATETIME"),
+        )
+        assert result["success"] is True
+        mock_direct_api.create.assert_called_once_with(
+            "fields", {"name": "Last Serviced", "element": "datetime_picker", "format": "DATETIME"}
+        )
+
     def test_create_missing_data(self, mock_direct_api):
         from snipeit_mcp import manage_fields
         result = get_tool_fn(manage_fields)(action="create")

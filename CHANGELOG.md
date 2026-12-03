@@ -13,7 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `display_checkout`, `display_checkin`, `display_audit`, `auto_add_to_fieldsets`,
   `is_unique`), so they could not be set through the tool. `FieldData` now
   accepts every fillable `CustomField` attribute, as verified against Snipe-IT
-  v8.8.3.
+  v8.8.3 and v8.8.5.
+- `FieldData` rejected the `markdown-textarea`, `date_picker` and
+  `datetime_picker` elements and the `DATETIME`, `PHONE` and `FAX` formats that
+  Snipe-IT v8.8.3 and later support. They are now accepted. A `DATE` field must
+  use `date_picker` and a `DATETIME` field must use `datetime_picker`.
 
 ## [2.0.2] - 2026-11-16
 
