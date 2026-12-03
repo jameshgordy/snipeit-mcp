@@ -308,6 +308,14 @@ class FieldData(BaseModel):
     field_values: str | None = Field(None, description="Possible values for listbox/radio (newline separated)")
     field_encrypted: bool | None = Field(None, description="Whether field value is encrypted")
     show_in_email: bool | None = Field(None, description="Show field in emails")
+    show_in_listview: bool | None = Field(None, description="Show field as a column in asset list views")
+    show_in_requestable_list: bool | None = Field(None, description="Show field in the requestable assets list")
+    display_in_user_view: bool | None = Field(None, description="Show field to users viewing their own assets")
+    display_checkout: bool | None = Field(None, description="Show field on the checkout form")
+    display_checkin: bool | None = Field(None, description="Show field on the checkin form")
+    display_audit: bool | None = Field(None, description="Show field on the audit form")
+    auto_add_to_fieldsets: bool | None = Field(None, description="Automatically add field to new fieldsets")
+    is_unique: bool | None = Field(None, description="Require values to be unique across assets")
     help_text: str | None = Field(None, description="Help text displayed with field")
     format: Literal["ANY", "ALPHA", "ALPHA-DASH", "NUMERIC", "ALPHA-NUMERIC", "EMAIL", "DATE", "URL", "IP", "IPV4", "IPV6", "MAC", "BOOLEAN", "REGEX"] | None = Field(
         None, description="Validation format for the field"
