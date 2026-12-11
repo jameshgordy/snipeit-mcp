@@ -5,6 +5,20 @@ All notable changes to the Snipe-IT MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- `manage_fields` `create` and `update` dropped the field display and behavior
+  flags (`show_in_listview`, `show_in_requestable_list`, `display_in_user_view`,
+  `display_checkout`, `display_checkin`, `display_audit`, `auto_add_to_fieldsets`,
+  `is_unique`), so they could not be set through the tool. `FieldData` now
+  accepts every fillable `CustomField` attribute, as verified against Snipe-IT
+  v8.8.3 and v8.8.5.
+- `FieldData` rejected the `markdown-textarea`, `date_picker` and
+  `datetime_picker` elements and the `DATETIME`, `PHONE` and `FAX` formats that
+  Snipe-IT v8.8.3 and later support. They are now accepted. A `DATE` field must
+  use `date_picker` and a `DATETIME` field must use `datetime_picker`.
+
 ## [2.0.2] - 2026-11-16
 
 ### Fixed
