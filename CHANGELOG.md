@@ -5,7 +5,7 @@ All notable changes to the Snipe-IT MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.3] - 2026-12-11
 
 ### Fixed
 - `manage_fields` `create` and `update` dropped the field display and behavior
@@ -13,11 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `display_checkout`, `display_checkin`, `display_audit`, `auto_add_to_fieldsets`,
   `is_unique`), so they could not be set through the tool. `FieldData` now
   accepts every fillable `CustomField` attribute, as verified against Snipe-IT
-  v8.8.3 and v8.8.5.
+  v8.8.3, v8.8.5 and v8.8.6. Thanks to @dillon-e (#40).
 - `FieldData` rejected the `markdown-textarea`, `date_picker` and
   `datetime_picker` elements and the `DATETIME`, `PHONE` and `FAX` formats that
   Snipe-IT v8.8.3 and later support. They are now accepted. A `DATE` field must
   use `date_picker` and a `DATETIME` field must use `datetime_picker`.
+  Thanks to @dillon-e (#40).
 
 ## [2.0.2] - 2026-11-16
 
@@ -403,6 +404,7 @@ capability. Existing configurations, tools, and payloads behave exactly as in
 - UV package manager support
 - Stdio transport for MCP communication
 
+[2.0.3]: https://github.com/jameshgordy/snipeit-mcp/releases/tag/2.0.3
 [2.0.2]: https://github.com/jameshgordy/snipeit-mcp/releases/tag/2.0.2
 [2.0.1]: https://github.com/jameshgordy/snipeit-mcp/releases/tag/2.0.1
 [1.9.5]: https://github.com/jameshgordy/snipeit-mcp/releases/tag/1.9.5
